@@ -39,9 +39,9 @@ const envParamKeys = Object.values(ENV_PARAMS).filter(v => v != 'LX_USER_')
   if (envLog.length) console.log(`Load env: \n  ${envLog.join('\n  ')}`)
 }
 
-const dataPath = envParams.DATA_PATH ?? path.join(__dirname, '../data')
+const dataPath = envParams.DATA_PATH ?? '/tmp/lx-music-sync/data'
 global.lx = {
-  logPath: envParams.LOG_PATH ?? path.join(__dirname, '../logs'),
+  logPath: envParams.LOG_PATH ?? '/tmp/lx-music-sync/logs',
   dataPath,
   userPath: path.join(dataPath, File.userDir),
   config: defaultConfig,
@@ -214,8 +214,8 @@ function normalizePort(val: string) {
  * Get port from environment and store in Express.
  */
 
-const port = normalizePort(envParams.PORT ?? '9527')
-const bindIP = envParams.BIND_IP ?? '127.0.0.1'
+const port = normalizePort(envParams.PORT ?? process.env.PORT ?? '9527')
+const bindIP = envParams.BIND_IP ?? '0.0.0.0'
 
 // eslint-disable-next-line @typescript-eslint/no-var-requires
 const { createModuleEvent } = require('@/event')
